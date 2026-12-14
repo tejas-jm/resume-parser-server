@@ -67,8 +67,8 @@ logger = logging.getLogger("resume_parser")
 import os
 from langfuse import get_client
 
-os.environ["LANGFUSE_PUBLIC_KEY"] = "***REMOVED***"
-os.environ["LANGFUSE_SECRET_KEY"] = "***REMOVED***"
+os.environ["LANGFUSE_PUBLIC_KEY"] = os.getenv("LANGFUSE_PUBLIC_KEY", "")
+os.environ["LANGFUSE_SECRET_KEY"] = os.getenv("LANGFUSE_SECRET_KEY", "")
 os.environ["LANGFUSE_BASE_URL"] = "http://localhost:3000"
 
 try:
